@@ -1,0 +1,140 @@
+@use '../../scss/varibles/fonts';
+@use '../../scss/varibles/border-radius';
+@use '../../scss/varibles/transitions';
+@use '../../scss/mixins/typography';
+@use '../../scss/mixins/media';
+@use '../../scss/mixins/reset';
+
+.container {
+  position: relative;
+  min-height: 360px;
+  padding: var(--size-300);
+  background-color: var(--color-bg-card);
+  border-radius: border-radius.$border-radius-card;
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-100);
+  transition: transitions.$transition-main;
+
+  @include media.media(lg) {
+    padding: var(--size-200) var(--size-300) var(--size-350) var(--size-300);
+  }
+
+  @include media.media(sm) {
+    min-height: 115px;
+    padding: var(--size-200);
+    flex-direction: row;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--box-shadow-card);
+
+      .container__progress {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  }
+
+  @media (hover: none) {
+    &:active {
+      transform: translateY(-4px);
+      box-shadow: var(--box-shadow-card);
+
+      .container__progress {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  }
+
+  &__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__icon {
+    height: 180px;
+    max-width: 100%;
+    font-family: fonts.$font-family-main;
+    color: var(--color-text-main);
+    object-fit: contain;
+
+    @include media.media(sm) {
+      max-width: 45%;
+    }
+  }
+
+  &__title {
+    @include reset.reset-text;
+    @include typography.typography-h2;
+
+    flex: 1;
+    margin: 0;
+    padding-top: var(--size-200);
+    text-align: center;
+    font-family: fonts.$font-family-main;
+    color: var(--color-text-main);
+
+    @include media.media(sm) {
+      padding-top: 0;
+      text-align: left;
+    }
+  }
+
+  &__progress {
+    @include reset.reset-text;
+    @include typography.typography-paragraph-small;
+
+    margin: 0;
+    font-family: fonts.$font-family-main;
+    color: var(--color-content-secondary);
+    opacity: 0;
+    transition: transitions.$transition-main;
+
+    @include media.media(sm) {
+      margin: 0;
+    }
+  }
+}
+
+.line {
+  position: absolute;
+  bottom: var(--size-100);
+  left: 50%;
+  width: 85%;
+  height: 4px;
+  background-color: var(--color-icon-track);
+  transform: translate(-50%, 0);
+
+  @include media.media(sm) {
+    display: none;
+  }
+
+  &__progress {
+    max-width: 100%;
+    height: 100%;
+    background-color: var(--color-text-main);
+  }
+}
+
+// Бейдж «Завершено» — появляется в правом верхнем углу при 100% прогрессе
+.badge {
+  position: absolute;
+  top: var(--size-200);
+  right: var(--size-200);
+  padding: 4px var(--size-150);
+  background: #22c55e;
+  color: #ffffff;
+  font-family: fonts.$font-family-main;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 20px;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.35);
+}
+

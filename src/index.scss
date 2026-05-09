@@ -1,0 +1,95 @@
+@use './scss/mixins/media';
+
+@import url('assets/fonts/Montserrat/stylesheet.css');
+@import url('assets/fonts/Ubuntu/stylesheet.css');
+
+body {
+  // Основные единицы измерения
+  --base-ratio: 1;
+  --base-unit: 16px * var(--base-ratio);
+
+  // Различные размеры в единицах базовой единицы
+  --size-50: calc(var(--base-unit) * 0.25);
+  --size-100: calc(var(--base-unit) * 0.5);
+  --size-150: calc(var(--base-unit) * 0.75);
+  --size-200: calc(var(--base-unit) * 1);
+  --size-250: calc(var(--base-unit) * 1.25);
+  --size-300: calc(var(--base-unit) * 1.5);
+  --size-350: calc(var(--base-unit) * 1.75);
+  --size-400: calc(var(--base-unit) * 2);
+  --size-450: calc(var(--base-unit) * 2.5);
+  --size-500: calc(var(--base-unit) * 3);
+  --size-550: calc(var(--base-unit) * 3.25);
+  --size-600: calc(var(--base-unit) * 3.5);
+  --size-900: calc(var(--base-unit) * 4.5);
+  --size-1200: calc(var(--base-unit) * 6);
+
+  // Основные цвета
+  --color-bg-main: rgb(245, 245, 245);
+  --color-bg-lesson: #ffffff;
+  --color-bg-card: rgb(255, 255, 255);
+  --color-bg-modal: #ffffff;
+  --color-bg-code: rgb(245, 245, 245);
+  --color-bg-button: #262626;
+  --color-bg-link-hover: rgba(0, 0, 0, 0.06);
+  --color-bg-table-header: #e6e6e6;
+  --color-bg-table: #f6f8fa;
+  --color-bg-table-hover: #eff1f3;
+
+  --color-border-code: #e0e0e0;
+  --color-border-link-active: #1b1b1e;
+  --color-border-table: rgb(208, 215, 222);
+
+  --color-icon-main: rgb(214, 214, 214);
+  --color-icon-change: rgb(214, 214, 214);
+  --color-icon-invert: rgba(0, 0, 0, 0.85);
+  --color-icon-track: #e0e0e0;
+
+  --color-text-main: rgba(0, 0, 0, 0.85);
+  --color-text-invert: rgb(214, 214, 214);
+  --color-text-error: #fe1b1b;
+  --color-content-secondary: rgba(0, 0, 0, 0.5);
+
+  --color-scroll-track: #f1f1f1;
+  --color-scroll-thumb: #c1c1c1;
+  --color-scroll-thumb-hover: #a8a8a8;
+
+  --box-shadow-card: 0 4px 6px -7px rgba(0, 0, 0, 0.1), 0 4px 30px -9px rgba(0, 0, 0, 0.2);
+
+  // Применение стилей для медиа-запросов на устройствах среднего размера
+  @include media.media(md) {
+    --base-ratio: 0.75;
+  }
+}
+
+// Темная тема
+body.dark {
+  --color-bg-main: rgb(27, 27, 30);
+  --color-bg-lesson: rgb(32, 33, 36);
+  --color-bg-card: rgb(32, 33, 36);
+  --color-bg-modal: rgb(32, 33, 36);
+  --color-bg-code: rgb(27, 27, 30);
+  --color-bg-button: rgb(255, 255, 255);
+  --color-bg-link-hover: rgba(255, 255, 255, 0.06);
+  --color-bg-table-header: #0d1117;
+  --color-bg-table: #161b22;
+  --color-bg-table-hover: #343942;
+
+  --color-border-code: rgb(46, 46, 46);
+  --color-border-link-active: #ffffff;
+
+  --color-icon-change: rgba(0, 0, 0, 0.85);
+  --color-icon-invert: rgb(214, 214, 214);
+  --color-icon-track: #2e2e2e;
+  --filter-icon: invert(100%);
+
+  --color-text-main: rgb(214, 214, 214);
+  --color-text-invert: rgba(0, 0, 0, 0.85);
+  --color-content-secondary: rgba(255, 255, 255, 0.5);
+
+  --color-scroll-track: #424242;
+  --color-scroll-thumb: #686868;
+  --color-scroll-thumb-hover: #7b7b7b;
+
+  --box-shadow-card: 0 4px 6px -7px rgba(255, 255, 255, 0.1), 0 4px 30px -9px rgba(255, 255, 255, 0.2);
+}

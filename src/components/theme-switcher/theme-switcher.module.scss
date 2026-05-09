@@ -1,0 +1,37 @@
+@use '../../scss/varibles/border-radius';
+@use '../../scss/varibles/opacity';
+@use '../../scss/varibles/transitions';
+@use '../../scss/mixins/reset';
+
+.button {
+  @include reset.reset-button;
+
+  display: block;
+  position: sticky;
+  right: var(--size-300);
+  bottom: var(--size-300);
+  margin-left: auto;
+  padding: var(--size-200);
+  background-color: var(--color-bg-button);
+  border-radius: border-radius.$border-radius-button;
+  transition: transitions.$transition-main;
+
+  @media (hover: hover) {
+    &:hover {
+      opacity: opacity.$opacity-hover-icon;
+    }
+  }
+  
+  @media (hover: none) {
+    &:active {
+      opacity: opacity.$opacity-hover-icon;
+    }
+  }
+
+  &__image {
+    display: block;
+    width: var(--size-300);
+    height: auto;
+    fill: var(--color-icon-change);
+  }
+}

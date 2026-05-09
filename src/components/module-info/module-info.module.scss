@@ -1,0 +1,125 @@
+@use '../../scss/varibles/fonts';
+@use '../../scss/varibles/transitions';
+@use '../../scss/varibles/border-radius';
+@use '../../scss/mixins/typography';
+@use '../../scss/mixins/media';
+@use '../../scss/mixins/reset';
+@use '../../scss/mixins/scrollbar';
+
+.container {
+  width: 700px;
+  display: flex;
+  flex-direction: column;
+
+  @include media.media(lg) {
+    width: 600px;
+  }
+
+  @include media.media(md) {
+    max-height: 60vh;
+    width: 100%;
+  }
+
+  &__title {
+    @include reset.reset-text;
+    @include typography.typography-h1;
+
+    padding: 0 var(--size-450);
+    margin-bottom: var(--size-350);
+    font-family: fonts.$font-family-main;
+    color: var(--color-text-main);
+  }
+
+  &__text {
+    @include reset.reset-text;
+    @include typography.typography-paragraph;
+
+    padding: 0 var(--size-450);
+    margin-bottom: var(--size-500);
+    font-family: fonts.$font-family-main;
+    color: var(--color-text-main);
+
+    @include media.media(md) {
+      display: none;
+    }
+  }
+
+  &__subtitle {
+    @include reset.reset-text;
+    @include typography.typography-paragraph;
+
+    padding: 0 var(--size-450);
+    margin: var(--size-100) 0 var(--size-100) 0;
+    font-family: fonts.$font-family-main;
+    color: var(--color-text-main);
+  }
+
+  &__navigate {
+    @include scrollbar.custom-scrollbar;
+
+    overflow-y: auto;
+    flex: 1;
+  }
+}
+
+.navigate {
+  @include reset.reset-list;
+
+  height: fit-content;
+  max-height: 50vh;
+
+  &__link {
+    @include reset.reset-link;
+
+    width: 100%;
+    height: 58px;
+    box-sizing: border-box;
+    padding: 0 var(--size-450);
+    display: flex;
+    align-items: center;
+    gap: var(--size-100);
+    border-radius: border-radius.$border-radius-link;
+    transition: transitions.$transition-main;
+
+    &_active {
+      border-radius: 0 border-radius.$border-radius-link
+        border-radius.$border-radius-link 0;
+      border-left: 3px solid var(--color-border-link-active);
+      background-color: var(--color-bg-link-hover);
+    }
+
+    @media (hover: hover) {
+      &:not(.navigate__link_active):hover {
+        background-color: var(--color-bg-link-hover);
+      }
+    }
+
+    @media (hover: none) {
+      &:not(.navigate__link_active):active {
+        background-color: var(--color-bg-link-hover);
+      }
+    }
+  }
+
+  &__title {
+    @include reset.reset-text;
+    @include typography.typography-h5;
+
+    flex: 1;
+    font-family: fonts.$font-family-main;
+    color: var(--color-text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__marker {
+    padding-right: var(--size-200);
+  }
+
+  &__icon {
+    width: var(--size-350);
+    height: auto;
+    fill: var(--color-icon-invert);
+  }
+}

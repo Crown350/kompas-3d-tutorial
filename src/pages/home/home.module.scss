@@ -1,0 +1,254 @@
+@use '../../scss/varibles/fonts';
+@use '../../scss/varibles/border-radius';
+@use '../../scss/varibles/transitions';
+@use '../../scss/mixins/typography';
+@use '../../scss/mixins/media';
+@use '../../scss/mixins/reset';
+
+// ─── HERO ───────────────────────────────────────────────────────────────────
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-400);
+  padding: var(--size-600) var(--size-500);
+  margin-bottom: var(--size-500);
+  background: var(--color-bg-card);
+  border-radius: 20px;
+  box-shadow: var(--box-shadow-card);
+  overflow: hidden;
+  position: relative;
+
+  @include media.media(md) {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--size-400);
+  }
+
+  // Декоративный фоновый круг
+  &::before {
+    content: '';
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(74, 144, 217, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+
+    @include media.media(md) {
+      display: none;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-200);
+    flex: 1;
+  }
+
+  &__label {
+    @include reset.reset-text;
+
+    font-family: fonts.$font-family-main;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-content-secondary);
+  }
+
+  &__title {
+    @include reset.reset-text;
+
+    font-family: fonts.$font-family-main;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+    line-height: 1.15;
+
+    @include media.media(md) {
+      font-size: 1.8rem;
+    }
+  }
+
+  &__description {
+    @include reset.reset-text;
+
+    font-family: fonts.$font-family-main;
+    font-size: 0.95rem;
+    color: var(--color-content-secondary);
+    line-height: 1.6;
+    max-width: 480px;
+  }
+
+  &__stats {
+    display: flex;
+    align-items: center;
+    gap: var(--size-300);
+    margin-top: var(--size-100);
+
+    @include media.media(md) {
+      justify-content: center;
+    }
+  }
+
+  &__button {
+    @include reset.reset-link;
+
+    display: inline-block;
+    width: fit-content;
+    margin-top: var(--size-100);
+    padding: var(--size-200) var(--size-400);
+    background: var(--color-bg-button);
+    color: var(--color-text-invert);
+    font-family: fonts.$font-family-main;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: border-radius.$border-radius-card;
+    transition: transitions.$transition-main;
+
+    @include media.media(md) {
+      align-self: center;
+    }
+
+    &:hover {
+      opacity: 0.85;
+      transform: translateY(-2px);
+    }
+  }
+
+  &__resetButton {
+    margin-top: var(--size-100);
+    width: fit-content;
+    padding: 8px 12px;
+    border: 1px solid var(--color-icon-track);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-content-secondary);
+    font-family: fonts.$font-family-main;
+    font-size: 0.8rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: transitions.$transition-main;
+
+    @include media.media(md) {
+      align-self: center;
+    }
+
+    &:hover {
+      border-color: var(--color-text-main);
+      color: var(--color-text-main);
+      transform: translateY(-1px);
+    }
+  }
+
+  // Правая часть — круговой прогресс
+  &__progress {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 140px;
+    height: 140px;
+
+    @include media.media(md) {
+      width: 110px;
+      height: 110px;
+    }
+
+    @include media.media(sm) {
+      display: none;
+    }
+  }
+
+  &__ring {
+    width: 140px;
+    height: 140px;
+    transform: rotate(-90deg);
+
+    @include media.media(md) {
+      width: 110px;
+      height: 110px;
+    }
+  }
+
+  &__ring_track {
+    stroke: var(--color-icon-track);
+  }
+
+  &__ring_bar {
+    stroke: var(--color-text-main);
+  }
+
+  &__percent {
+    position: absolute;
+    font-family: fonts.$font-family-main;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+  }
+}
+
+// ─── СТАТИСТИКА ─────────────────────────────────────────────────────────────
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+
+  &__value {
+    font-family: fonts.$font-family-main;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+    line-height: 1;
+  }
+
+  &__label {
+    font-family: fonts.$font-family-main;
+    font-size: 0.72rem;
+    color: var(--color-content-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  &__divider {
+    width: 1px;
+    height: 32px;
+    background: var(--color-icon-track);
+  }
+}
+
+// ─── СПИСОК МОДУЛЕЙ ─────────────────────────────────────────────────────────
+
+.content {
+  &__title {
+    @include reset.reset-text;
+    @include typography.typography-h3;
+
+    margin-bottom: var(--size-250);
+    font-family: fonts.$font-family-main;
+    color: var(--color-text-main);
+  }
+
+  &__list {
+    @include reset.reset-list;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--size-400) var(--size-300);
+
+    @include media.media(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include media.media(sm) {
+      grid-template-columns: 1fr;
+      gap: var(--size-300) var(--size-300);
+    }
+  }
+}

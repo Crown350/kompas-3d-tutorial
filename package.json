@@ -1,0 +1,118 @@
+{
+  "name": "compass-3d",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Проект представляет собой веб-сайт, целью которого является предоставление обучающих материалов и курсов по программе \"Компас 3D\".",
+  "main": "index.js",
+  "homepage": "https://notacat1.github.io/COMPASS-3D-courses-WEB",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NotACat1/COMPASS-3D-courses-WEB"
+  },
+  "keywords": [
+    "web-course",
+    "compass-3d",
+    "education",
+    "web-development",
+    "React",
+    "Redux",
+    "SCSS",
+    "react-markdown",
+    "ESLint",
+    "Prettier",
+    "Stylelint",
+    "HTMLHint",
+    "husky",
+    "Normalize.css"
+  ],
+  "author": "NotACat",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/NotACat1/COMPASS-3D-courses-WEB/issues"
+  },
+  "lint-staged": {
+    "*.{js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{css,scss,sass,less}": [
+      "stylelint --fix"
+    ],
+    "*.{json,ya?ml,md}": [
+      "prettier --write"
+    ],
+    "*.html": [
+      "htmlhint",
+      "prettier --write"
+    ]
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.2.1",
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^13.5.0",
+    "@typescript-eslint/parser": "^5.62.0",
+    "bootstrap": "^5.3.3",
+    "caniuse-lite": "1.0.30001790",
+    "gh-pages": "^6.1.1",
+    "husky": "^9.0.11",
+    "lint-staged": "^15.2.2",
+    "normalize.css": "^8.0.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-markdown": "^9.0.1",
+    "react-redux": "^9.1.0",
+    "react-router-dom": "^6.23.0",
+    "react-scripts": "5.0.1",
+    "redux": "^5.0.1",
+    "redux-thunk": "^3.1.0",
+    "remark-gfm": "^4.0.0",
+    "sass": "^1.72.0",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "start": "cross-env NODE_NO_WARNINGS=1 react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d build",
+    "husky-inst": "npx husky install && chmod +x .husky/pre-commit .husky/commit-msg",
+    "msg-commit": "npx commitlint -E HUSKY_GIT_PARAMS",
+    "pre-commit": "npx lint-staged"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.2.0",
+    "@commitlint/config-conventional": "^19.1.0",
+    "cross-env": "^10.1.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.5",
+    "stylelint": "^16.2.1",
+    "stylelint-config-standard": "^36.0.0",
+    "stylelint-config-standard-scss": "^13.0.0",
+    "typescript": "^4.9.5",
+    "typescript-eslint": "^7.8.0"
+  }
+}

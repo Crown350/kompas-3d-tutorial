@@ -1,0 +1,44 @@
+@use '../../scss/varibles/fonts';
+@use '../../scss/mixins/container';
+@use '../../scss/mixins/media';
+@use '../../scss/mixins/reset';
+
+.container {
+  @include container.container-max-widths;
+
+  padding: var(--size-600) 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &__discipline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--size-100);
+    text-align: center;
+  }
+}
+
+.discipline {
+  &__title {
+    @include reset.reset-text;
+
+    font-family: fonts.$font-family-main;
+    color: var(--color-text-main);
+    font-size: 0.75rem;
+    opacity: 0.55;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  &__name {
+    @include reset.reset-text;
+
+    font-family: fonts.$font-family-main;
+    color: var(--color-text-main);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+}

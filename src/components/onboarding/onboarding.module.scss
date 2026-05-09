@@ -1,0 +1,171 @@
+@use '../../scss/varibles/fonts';
+@use '../../scss/varibles/border-radius';
+@use '../../scss/varibles/transitions';
+@use '../../scss/mixins/reset';
+@use '../../scss/mixins/media';
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--size-300);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal {
+  position: relative;
+  background: var(--color-bg-card);
+  border-radius: 20px;
+  padding: var(--size-600) var(--size-500);
+  max-width: 480px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--size-200);
+  text-align: center;
+  animation: slideUp 0.35s ease;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+
+  @include media.media(sm) {
+    padding: var(--size-400) var(--size-300);
+  }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.skip {
+  @include reset.reset-button;
+
+  position: absolute;
+  top: var(--size-250);
+  right: var(--size-300);
+  font-family: fonts.$font-family-main;
+  font-size: 0.8rem;
+  color: var(--color-content-secondary);
+  cursor: pointer;
+  transition: transitions.$transition-main;
+
+  &:hover {
+    color: var(--color-text-main);
+  }
+}
+
+.icon {
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: var(--size-100);
+}
+
+.subtitle {
+  @include reset.reset-text;
+
+  font-family: fonts.$font-family-main;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-content-secondary);
+}
+
+.title {
+  @include reset.reset-text;
+
+  font-family: fonts.$font-family-main;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  line-height: 1.25;
+}
+
+.description {
+  @include reset.reset-text;
+
+  font-family: fonts.$font-family-main;
+  font-size: 0.95rem;
+  color: var(--color-content-secondary);
+  line-height: 1.6;
+  max-width: 360px;
+}
+
+.features {
+  @include reset.reset-list;
+
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-150);
+  text-align: left;
+  margin-top: var(--size-100);
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: var(--size-200);
+  font-family: fonts.$font-family-main;
+  font-size: 0.9rem;
+  color: var(--color-text-main);
+
+  &__emoji {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+}
+
+.dots {
+  display: flex;
+  gap: var(--size-100);
+  margin-top: var(--size-100);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-icon-track);
+  transition: transitions.$transition-main;
+
+  &_active {
+    background: var(--color-text-main);
+    width: 24px;
+    border-radius: 4px;
+  }
+}
+
+.button {
+  @include reset.reset-button;
+
+  margin-top: var(--size-200);
+  padding: var(--size-200) var(--size-500);
+  background: var(--color-bg-button);
+  color: var(--color-text-invert);
+  font-family: fonts.$font-family-main;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: border-radius.$border-radius-card;
+  cursor: pointer;
+  transition: transitions.$transition-main;
+
+  &:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
