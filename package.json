@@ -4,10 +4,10 @@
   "private": true,
   "description": "Проект представляет собой веб-сайт, целью которого является предоставление обучающих материалов и курсов по программе \"Компас 3D\".",
   "main": "index.js",
-  "homepage": "https://notacat1.github.io/COMPASS-3D-courses-WEB",
+  "homepage": ".",
   "repository": {
     "type": "git",
-    "url": "https://github.com/NotACat1/COMPASS-3D-courses-WEB"
+    "url": "https://github.com/Crown350/COMPAS-3D-tutorial-"
   },
   "keywords": [
     "web-course",
@@ -25,10 +25,10 @@
     "husky",
     "Normalize.css"
   ],
-  "author": "NotACat",
+  "author": "NotACat (original), Crown350 (modifications)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/NotACat1/COMPASS-3D-courses-WEB/issues"
+    "url": "https://github.com/Crown350/COMPAS-3D-tutorial-/issues"
   },
   "lint-staged": {
     "*.{js,jsx}": [
@@ -78,6 +78,7 @@
     "start": "cross-env NODE_NO_WARNINGS=1 react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "typecheck": "tsc --noEmit",
     "eject": "react-scripts eject",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",

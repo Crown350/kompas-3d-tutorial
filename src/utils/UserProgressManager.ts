@@ -20,8 +20,14 @@ class UserProgressManager {
 
   // Метод для загрузки прогресса пользователя из локального хранилища
   loadProgress(): { [moduleId: string]: string[] } {
-    const progressData = this.localStorageManager.getItem(this.storageKey);
-    return progressData ? progressData : {}; // Возвращаем объект прогресса или пустой объект
+    const progressData = this.localStorageManager.getItem<{
+      [moduleId: string]: string[];
+    }>(this.storageKey);
+    return progressData &&
+      typeof progressData === 'object' &&
+      !Array.isArray(progressData)
+      ? progressData
+      : {}; // Возвращаем объект прогресса или пустой объект
   }
 
   // Метод для сохранения прогресса пользователя в локальное хранилище

@@ -1,5 +1,5 @@
 // Импортируем React
-import React, { FC, useState } from 'react';
+import React, { FC, useCallback, useEffect, useState } from 'react';
 
 // Импортируем константы
 import { LOCAL_STORAGE } from 'utils/constants';
@@ -39,32 +39,59 @@ const STEPS = [
   },
 ];
 
-const Onboarding: FC = () => {
+interface IOnboarding {
+  onComplete?: () => void;
+}
+
+const Onboarding: FC<IOnboarding> = ({ onComplete }) => {
   const [step, setStep] = useState(0);
   const isLast = step === STEPS.length - 1;
 
+  const finishOnboarding = useCallback(() => {
+    LocalStorageManager.setItem(LOCAL_STORAGE.onboarding, true);
+    if (onComplete) {
+      onComplete();
+    } else {
+      window.location.reload();
+    }
+  }, [onComplete]);
+
+  useEffect(() => {
+    const handleEsc = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        finishOnboarding();
+      }
+    };
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, [finishOnboarding]);
+
   const handleNext = () => {
     if (isLast) {
-      LocalStorageManager.setItem(LOCAL_STORAGE.onboarding, true);
-      // Перезагружаем страницу чтобы убрать онбординг
-      window.location.reload();
+      finishOnboarding();
     } else {
       setStep(s => s + 1);
     }
   };
 
   const handleSkip = () => {
-    LocalStorageManager.setItem(LOCAL_STORAGE.onboarding, true);
-    window.location.reload();
+    finishOnboarding();
   };
 
   const current = STEPS[step];
 
   return (
-    <div className={styles.overlay}>
+    <div
+      className={styles.overlay}
+      role="dialog"
+      aria-modal="true"
+      aria-label={current.title}
+    >
       <div className={styles.modal}>
         {/* Кнопка пропуска */}
-        <button className={styles.skip} onClick={handleSkip}>
+        <button type="button" className={styles.skip} onClick={handleSkip}>
           Пропустить
         </button>
 
@@ -101,7 +128,7 @@ const Onboarding: FC = () => {
         </div>
 
         {/* Кнопка действия */}
-        <button className={styles.button} onClick={handleNext}>
+        <button type="button" className={styles.button} onClick={handleNext}>
           {isLast ? 'Начать обучение →' : 'Далее →'}
         </button>
       </div>

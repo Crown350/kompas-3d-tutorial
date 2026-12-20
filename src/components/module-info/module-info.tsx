@@ -16,10 +16,8 @@ interface IBlockLink {
 
 // Компонент, отображающий информацию о модуле и список уроков
 const ModuleInfo: FC<IBlockLink> = ({ data, handleClick }) => {
-  if (!data) return null;
-
-  // Извлекаем необходимые данные из пропсов
-  const { title, description, lessons, id: moduleId } = data;
+  const moduleId = data?.id ?? '';
+  const lessons = useMemo(() => data?.lessons ?? [], [data?.lessons]);
 
   // Функция для генерации класса NavLink в зависимости от активности
   const getNavLinkClassName = ({ isActive }: { isActive: boolean }) => {
@@ -59,6 +57,11 @@ const ModuleInfo: FC<IBlockLink> = ({ data, handleClick }) => {
       }),
     [lessons, moduleId, handleClick],
   );
+
+  if (!data) return null;
+
+  // Извлекаем необходимые данные из пропсов
+  const { title, description } = data;
 
   // Отображение информации о модуле и списке уроков
   return (

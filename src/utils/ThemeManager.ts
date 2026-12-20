@@ -27,9 +27,12 @@ class ThemeManager {
   // Инициализация темы при загрузке страницы
   initTheme(): string {
     // Получаем сохраненную тему из локального хранилища
-    const storedTheme: string | null = this.localStorageManager.getItem(this.storageKey);
+    const storedTheme = this.localStorageManager.getItem<string>(
+      this.storageKey,
+    );
     // Определяем начальную тему или используем светлую тему по умолчанию
-    const initialTheme: string = this.themes[storedTheme as string] || this.themes.light;
+    const initialTheme: string =
+      (storedTheme && this.themes[storedTheme]) || this.themes.light;
 
     // Устанавливаем тему
     this.setTheme(initialTheme);
@@ -65,7 +68,9 @@ class ThemeManager {
   // Получение текущей темы
   getTheme(defaultTheme: string = this.themes.light): string {
     // Получаем сохраненную тему из локального хранилища или используем тему по умолчанию
-    return this.localStorageManager.getItem(this.storageKey) || defaultTheme;
+    return (
+      this.localStorageManager.getItem<string>(this.storageKey) || defaultTheme
+    );
   }
 }
 

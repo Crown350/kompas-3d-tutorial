@@ -1,5 +1,5 @@
 // Импортируем React
-import React, { FC, useEffect } from 'react';
+import React, { FC, useEffect, useState } from 'react';
 import {
   LoaderFunction,
   Outlet,
@@ -42,8 +42,11 @@ export const loader: LoaderFunction = async (): Promise<
   try {
     const modules = await Api.getModules();
     return { modules };
-  } catch (error: any) {
-    throw new Response('', { status: error.status });
+  } catch (error: unknown) {
+    if (error instanceof Response) {
+      throw error;
+    }
+    throw new Response('', { status: 503 });
   }
 };
 
@@ -56,19 +59,23 @@ const RootPage: FC = () => {
   const allModules = useSelector(state => state.modulesData.modules);
 
   // Проверяем был ли показан онбординг
-  const showOnboarding = !LocalStorageManager.getItem(LOCAL_STORAGE.onboarding);
+  const [showOnboarding, setShowOnboarding] = useState(
+    () => !LocalStorageManager.getItem(LOCAL_STORAGE.onboarding),
+  );
 
-  // Обновление модулей в хранилище при монтировании компонента
+  // Обновление модулей в хранилище при загрузке данных
   useEffect(() => {
     dispatch(updateModules(modules));
-  }, [dispatch]);
+  }, [dispatch, modules]);
 
   return (
     <div
-      className={`${styles.container} ${location.pathname !== '/' && styles.container_lesson}`}
+      className={`${styles.container} ${location.pathname !== '/' ? styles.container_lesson : ''}`}
     >
       {/* Онбординг — показывается только при первом посещении */}
-      {showOnboarding && <Onboarding />}
+      {showOnboarding && (
+        <Onboarding onComplete={() => setShowOnboarding(false)} />
+      )}
       {/* Верхняя часть страницы: хедер */}
       <Header />
       {/* Основное содержимое страницы */}

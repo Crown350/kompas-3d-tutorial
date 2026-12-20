@@ -29,11 +29,15 @@ const userReducer = (state = initialState, action: TUserActions) => {
   switch (action.type) {
     case UPDATE_PROGRESS: {
       const { module, lesson } = action.payload;
+      const currentModuleProgress = state.progress[module] || [];
+      if (currentModuleProgress.includes(lesson)) {
+        return state;
+      }
       return {
         ...state,
         progress: {
           ...state.progress,
-          [module]: [...(state.progress[module] || []), lesson],
+          [module]: [...currentModuleProgress, lesson],
         },
       };
     }

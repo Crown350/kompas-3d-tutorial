@@ -30,10 +30,14 @@ const Module: FC<IModuleComponent> = ({ data }) => {
   const [iconError, setIconError] = useState(false);
 
   // URL иконки: оригинальный или из Iconify если не загрузился
-  const iconSrc = iconError ? getModuleIconUrl(moduleId) : icon.path;
+  const iconSrc =
+    iconError || !icon?.path ? getModuleIconUrl(moduleId) : icon.path;
 
   // Вычисление прогресса с использованием useMemo
   const memoizedProgress = useMemo(() => {
+    if (lessons.length === 0) {
+      return 0;
+    }
     const completedLessons = lessons.reduce(
       (progress, { id: lessonId }) =>
         userProgress[moduleId]?.includes(lessonId) ? progress + 1 : progress,
@@ -52,11 +56,24 @@ const Module: FC<IModuleComponent> = ({ data }) => {
     setOpenModal(true);
   };
 
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLLIElement>) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      handleOpenModal();
+    }
+  };
+
   // Возвращаемый JSX
   return (
     <>
-      {/* Элемент списка, обрабатывающий клик для открытия модального окна */}
-      <li className={styles.container} onClick={handleOpenModal}>
+      {/* Элемент списка, обрабатывающий клик и клавиатурный ввод для открытия модального окна */}
+      <li
+        className={styles.container}
+        onClick={handleOpenModal}
+        onKeyDown={handleKeyDown}
+        role="button"
+        tabIndex={0}
+      >
         {/* Иконка модуля */}
         <img
           className={styles.container__icon}

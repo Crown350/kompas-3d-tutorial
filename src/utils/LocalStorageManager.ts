@@ -1,6 +1,6 @@
 const LocalStorageManager = {
   // Добавление данных в Local Storage
-  setItem: (key: string, value: any): boolean => {
+  setItem: (key: string, value: unknown): boolean => {
     try {
       localStorage.setItem(key, JSON.stringify(value));
       return true; // Успешно добавлено
@@ -11,10 +11,10 @@ const LocalStorageManager = {
   },
 
   // Получение данных из Local Storage
-  getItem: (key: string): any => {
+  getItem: <T = unknown>(key: string): T | null => {
     try {
       const item = localStorage.getItem(key);
-      return item ? JSON.parse(item) : null;
+      return item ? (JSON.parse(item) as T) : null;
     } catch (error) {
       console.error('Error при получении элемента из Local Storage:', error);
       return null;

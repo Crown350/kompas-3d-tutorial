@@ -21,7 +21,13 @@ const ThemeSwitcher: FC = () => {
 
   // Возвращаем кнопку с иконкой для переключения темы
   return (
-    <button title="Смена темы" className={styles.button} onClick={changeTheme}>
+    <button
+      type="button"
+      aria-label="Смена темы"
+      title="Смена темы"
+      className={styles.button}
+      onClick={changeTheme}
+    >
       <SvgTheme extraClass={styles.button__image} />
     </button>
   );

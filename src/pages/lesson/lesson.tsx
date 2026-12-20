@@ -12,13 +12,14 @@ import { updateModules } from 'services/actions/user';
 import BlockImage from 'components/block-image/block-image';
 import BlockLink from 'components/block-link/block-link';
 import BlockTable from 'components/block-table/block-table';
+import ErrorDisplay from 'components/error-display/error-display';
 
 // Импортируем константы и функции из утилитарного файла
 import { Api } from './lesson.utils';
+import { statusSpecificErrorMessages } from 'pages/error/error.utils';
 
 // Импортируем таблицу стилей
 import styles from './lesson.module.scss';
-import { IError } from 'utils/interfaces/error';
 
 interface ILoaderData {
   lesson: string;
@@ -44,8 +45,11 @@ export const loader: LoaderFunction = async ({
 
     // Возвращение данных урока, идентификатора модуля и урока
     return { lesson, moduleId, lessonId };
-  } catch (error: any) {
-    throw new Response('', { status: error.status });
+  } catch (error: unknown) {
+    if (error instanceof Response) {
+      throw error;
+    }
+    throw new Response('', { status: 503 });
   }
 };
 
@@ -67,15 +71,27 @@ const LessonPage: FC = () => {
   // Поиск текущего модуля по идентификатору
   const currentModule = modulesData.find(module => module.id === moduleId);
 
-  if (!currentModule) return null;
+  if (!currentModule) {
+    return (
+      <ErrorDisplay
+        data={{ code: 404, ...statusSpecificErrorMessages[404] }}
+      />
+    );
+  }
 
   // Получение массива уроков текущего модуля
-  const moduleLessons = currentModule?.lessons || [];
+  const moduleLessons = currentModule.lessons || [];
 
   // Поиск текущего урока по идентификатору
-  const currentLesson = moduleLessons.find(lesson => lesson.id === lessonId);
+  const currentLesson = moduleLessons.find(item => item.id === lessonId);
 
-  if (!currentLesson) return null;
+  if (!currentLesson) {
+    return (
+      <ErrorDisplay
+        data={{ code: 404, ...statusSpecificErrorMessages[404] }}
+      />
+    );
+  }
 
   // Получение индексов текущего модуля и урока в соответствующих массивах
   const indexCurrentModule = modulesData.indexOf(currentModule);
@@ -83,9 +99,9 @@ const LessonPage: FC = () => {
 
   // Определение является ли текущий модуль последним и является ли текущий урок последним в модуле
   const isLastModule =
-    indexCurrentModule && indexCurrentModule === modulesData.length - 1;
+    indexCurrentModule >= 0 && indexCurrentModule === modulesData.length - 1;
   const isLastLesson =
-    indexCurrentLesson && indexCurrentLesson === moduleLessons.length - 1;
+    indexCurrentLesson >= 0 && indexCurrentLesson === moduleLessons.length - 1;
 
   // Функция для определения следующей ссылки в зависимости от текущего состояния
   const getNextLink = () => {
@@ -97,21 +113,21 @@ const LessonPage: FC = () => {
 
     if (isLastLesson) {
       // Если текущий урок последний, перейти к следующему модулю
-      return {
-        title: 'К следующему модулю',
-        path:
-          nextModule.id && nextModule.lessons[0].id
-            ? `../../${nextModule.id}/${nextModule.lessons[0].id}`
-            : '/',
-      };
+      if (nextModule?.id && nextModule.lessons?.[0]?.id) {
+        return {
+          title: 'К следующему модулю',
+          path: `../../${nextModule.id}/${nextModule.lessons[0].id}`,
+        };
+      }
+      return { title: 'Вернуться на главную', path: '/' };
     }
 
     const nextLesson = moduleLessons[indexCurrentLesson + 1];
 
     // Если есть следующий урок в рамках текущего модуля, перейти к нему
     return {
-      title: 'К следующему уроку',
-      path: nextLesson.id ? `../${nextLesson.id}` : '/',
+      title: nextLesson?.id ? 'К следующему уроку' : 'Вернуться на главную',
+      path: nextLesson?.id ? `../${nextLesson.id}` : '/',
     };
   };
 

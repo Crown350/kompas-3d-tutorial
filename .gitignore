@@ -10,6 +10,13 @@
 
 # production
 /build
+/dist
+/.vite
+
+# IDE / editors
+.idea/
+.vs/
+*.tsbuildinfo
 
 # misc
 .DS_Store

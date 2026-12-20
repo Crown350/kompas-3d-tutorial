@@ -64,6 +64,8 @@ const Header: FC = () => {
             <div className={styles.content__buttons}>
               {/* Ссылка на главную страницу */}
               <Link
+                aria-label="На главную"
+                title="На главную"
                 className={`${styles.buttons__item} ${styles.buttons__item_link}`}
                 to="/"
               >
@@ -71,7 +73,9 @@ const Header: FC = () => {
               </Link>
               {/* Кнопка открытия модального окна */}
               <button
-                title="Кнопка открытия модального окна"
+                type="button"
+                aria-label="Открыть список уроков модуля"
+                title="Список уроков модуля"
                 className={`${styles.buttons__item} ${styles.buttons__item_button}`}
                 onClick={handleOpenModal}
               >

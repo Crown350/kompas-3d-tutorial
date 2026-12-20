@@ -27,20 +27,29 @@ const BlockImage: FC<IBlockImage> = ({ src, alt }) => {
     setOpenModal(true);
   };
 
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLImageElement>) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      handleOpenModal();
+    }
+  };
+
   return (
     <>
       {/* Контейнер для изображения с возможностью открытия модального окна по клику */}
       <img
         onClick={handleOpenModal}
+        onKeyDown={handleKeyDown}
         className={styles.content}
         src={src}
-        alt={alt}
+        alt={alt || ''}
+        tabIndex={0}
       />
 
       {/* Модальное окно, отображающее увеличенное изображение при открытии */}
       {openModal && (
         <Modal onClose={handleCloseModal}>
-          <img className={styles.modal} src={src} alt={alt} />
+          <img className={styles.modal} src={src} alt={alt || ''} />
         </Modal>
       )}
     </>

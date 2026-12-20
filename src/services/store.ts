@@ -1,7 +1,7 @@
 // rootReducer - корневой редюсер, объединяющий все редюсеры в приложении
 import { rootReducer } from 'services/reducers/';
 
-// Импорт middleware для WebSocket соединения
+// Импорт middleware для синхронизации прогресса и темы с localStorage
 import { userMiddleware } from 'services/middleware/userMiddleware';
 
 import { configureStore } from '@reduxjs/toolkit';

@@ -41,10 +41,12 @@ const Modal: FC<IModal> = ({ children, onClose }) => {
   // Используем createPortal для отображения модального окна вне обычного порядка вложенности
   return ReactDOM.createPortal(
     <>
-      <div className={styles.container}>
+      <div className={styles.container} role="dialog" aria-modal="true">
         {/* Кнопка для закрытия модального окна */}
         <button
-          title="Кнопка для закрытия модального окна"
+          type="button"
+          aria-label="Закрыть модальное окно"
+          title="Закрыть"
           className={styles.container__button}
           onClick={onClose}
         >

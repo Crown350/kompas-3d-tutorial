@@ -14,19 +14,21 @@ import {
 // Компонент страницы ошибки
 const ErrorPage: FC = () => {
   // Получаем информацию об ошибке из хука
-  const error = useRouteError() as { status: number };
+  const error = useRouteError() as { status?: number } | null;
 
   // Создаем объект с данными об ошибке с использованием useMemo для оптимизации
   const errorData = useMemo(() => {
     // Проверяем наличие текста статуса ошибки
-    if (error.status) {
+    if (error?.status) {
       const data =
         statusSpecificErrorMessages[error.status] ||
         defaultErrorStatusMessages[Math.floor(error.status / 100) * 100];
-      return {
-        code: error.status,
-        ...data,
-      };
+      if (data) {
+        return {
+          code: error.status,
+          ...data,
+        };
+      }
     }
     return undefined;
   }, [error]);
