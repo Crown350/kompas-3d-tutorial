@@ -10,6 +10,16 @@
 
 > Проект основан на открытом веб-курсе [`NotACat1/COMPASS-3D-courses-WEB`](https://github.com/NotACat1/COMPASS-3D-courses-WEB) (автор: NotACat, лицензия MIT). Учебные материалы в формате JSON/Markdown загружаются во время работы приложения из репозитория [`NotACat1/COMPASS-3D-courses`](https://github.com/NotACat1/COMPASS-3D-courses) (ветка `gh-pages`).
 
+## Скриншоты
+
+### Главная страница и список модулей
+
+![Главная страница курса КОМПАС-3D](docs/screenshots/home.png)
+
+### Просмотр урока в формате Markdown
+
+![Страница урока курса КОМПАС-3D](docs/screenshots/lesson.png)
+
 ## Возможности
 
 - **Каталог учебных модулей и уроков** с отображением числа уроков, примерной длительности и статуса завершения.
@@ -33,6 +43,8 @@
 ## Структура проекта
 
 ```text
+├── docs/
+│   └── screenshots/        # Скриншоты интерфейса приложения
 ├── public/                 # Статические файлы (index.html, manifest.json, иконки)
 ├── src/
 │   ├── assets/             # Локальные шрифты (Montserrat, Ubuntu) и SVG-иконки
@@ -58,8 +70,8 @@
 1. Клонируйте репозиторий и перейдите в каталог проекта:
 
    ```bash
-   git clone https://github.com/Crown350/COMPAS-3D-tutorial-.git
-   cd COMPAS-3D-tutorial-
+   git clone https://github.com/Crown350/kompas-3d-tutorial.git
+   cd kompas-3d-tutorial
    ```
 
 2. Установите зависимости:

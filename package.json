@@ -7,7 +7,7 @@
   "homepage": ".",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Crown350/COMPAS-3D-tutorial-"
+    "url": "https://github.com/Crown350/kompas-3d-tutorial"
   },
   "keywords": [
     "web-course",
@@ -28,7 +28,7 @@
   "author": "NotACat (original), Crown350 (modifications)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/Crown350/COMPAS-3D-tutorial-/issues"
+    "url": "https://github.com/Crown350/kompas-3d-tutorial/issues"
   },
   "lint-staged": {
     "*.{js,jsx}": [
